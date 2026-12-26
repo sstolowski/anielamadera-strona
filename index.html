@@ -472,6 +472,17 @@ form .btn{margin-top:4px;justify-self:center}}
 /* okładki nagrań: zdjęcie z koncertu pod przyciskiem odtwarzania; przycisk bez podkreślenia */
 .yt-play.ph{background:linear-gradient(rgb(18 26 61/.25),rgb(18 26 61/.45)),var(--ph) center/cover no-repeat,#13225f}
 .yt-card a.yt-play,.yt-card a.yt-play:hover{text-decoration:none}
+
+/* karuzela zdjęć na telefonie: jedno zdjęcie na całą szerokość, kropki pod spodem */
+.gal-dots{display:none}
+@media(max-width:820px){.gal{grid-auto-columns:100%;gap:12px;scrollbar-width:none;padding-bottom:0}.gal::-webkit-scrollbar{display:none}.gal figure{scroll-snap-stop:always}
+.gal-dots{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.gal-dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.gal-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgb(243 236 223/.35);transition:background .2s,width .2s}
+.gal-dots button[aria-current="true"]::before{width:20px;border-radius:4px;background:#f5c42c}}
+
+/* liczby w „O mnie” liczą w górę; szerokość cyfr stała, żeby pole nie skakało */
+.nums b{font-variant-numeric:tabular-nums}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://anielamadera.pl/#aniela", "url": "https://anielamadera.pl/", "name": "Aniela Madera", "jobTitle": "Pianistka, klawesynistka i nauczycielka gry na fortepianie i klawesynie", "knowsAbout": ["fortepian", "klawesyn", "muzyka dawna", "basso continuo"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Akademia Muzyczna im. Krzysztofa Pendereckiego w Krakowie"}, {"@type": "CollegeOrUniversity", "name": "Akademia Muzyczna im. Ignacego Jana Paderewskiego w Poznaniu"}], "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Gruszczyn", "addressRegion": "wielkopolskie", "addressCountry": "PL"}}}, {"@type": "Service", "name": "Lekcje gry na fortepianie i klawesynie", "serviceType": "Lekcje muzyki", "provider": {"@id": "https://anielamadera.pl/#aniela"}, "areaServed": [{"@type": "City", "name": "Poznań"}, {"@type": "City", "name": "Gniezno"}, {"@type": "Place", "name": "Gruszczyn"}], "availableChannel": [{"@type": "ServiceChannel", "name": "Lekcje u nauczycielki w Gruszczynie koło Poznania"}, {"@type": "ServiceChannel", "name": "Dojazd do ucznia (tylko fortepian)"}, {"@type": "ServiceChannel", "name": "Lekcje online (tylko fortepian)"}], "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4}}, {"@type": "Service", "name": "Koncert fortepianowy lub klawesynowy na zamówienie", "provider": {"@id": "https://anielamadera.pl/#aniela"}}]}</script>
 </head>
@@ -726,6 +737,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#aw',aw.map(a=>({Rok:Strin
 
 // masterclasses, lectures, concerts: from Aniela's folders "kursy", "koncerty", "wycinki z gazet"
 const gigs=[
+ ['22.06.2025','Recital dyplomowy z klawesynu','Sala Kameralna AM Poznań: Scarlatti, Bach, F. Couperin'],
  ['23.01.2025','Bach: Koncert c-moll na dwa klawesyny BWV 1060','z Orkiestrą Barokową AM Poznań, Czwartki z muzyką dawną'],
  ['25.01.2024','Haydn: Koncert klawesynowy D-dur Hob. XVIII:11','z Orkiestrą Barokową AM Poznań, Aula Stuligrosza'],
  ['11.07.2023','Koncert w Zamku Kazimierzowskim w Przemyślu','Letnia Akademia Trąbki'],
@@ -809,6 +821,20 @@ if(EQUIX){const a=document.getElementById('made');a.href=EQUIX;a.target='_blank'
 // composer era line
 
 // nagrania z YouTube: wpisz link do kanału i linki do filmów, a sekcja pokaże się sama
+
+
+// licznik w „O mnie”: rusza, gdy całe pole z liczbami jest na ekranie, albo gdy ktoś zatrzyma się przy jego części na 1,2 s
+{const box=document.querySelector('.nums');if(box&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const B=[...box.querySelectorAll('b')],end=B.map(b=>+b.textContent);B.forEach(b=>b.textContent='0');let done=false,t=0;
+ const go=()=>{if(done)return;done=true;clearTimeout(t);io.disconnect();const t0=performance.now(),D=1600;
+  const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);B.forEach((b,j)=>b.textContent=Math.round(end[j]*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ const io=new IntersectionObserver(([x])=>{clearTimeout(t);if(!x.isIntersecting)return;
+  const r=x.boundingClientRect,full=x.intersectionRatio>.98||x.intersectionRect.height>=innerHeight*.9;// pole wyższe niż ekran: wystarczy, że go wypełnia
+  if(full)go();else t=setTimeout(go,1200)},{threshold:[0,.25,.5,.75,.99,1]});io.observe(box)}}
+// kropki karuzeli zdjęć (widoczne tylko na telefonie)
+{const g=document.querySelector('.gal');if(g){const f=[...g.children],d=document.createElement('div');d.className='gal-dots';d.setAttribute('aria-label','Zdjęcia z koncertów');
+ f.forEach((x,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Zdjęcie '+(n+1)+' z '+f.length);b.onclick=()=>g.scrollTo({left:x.offsetLeft-g.offsetLeft,behavior:'smooth'});d.append(b)});
+ g.after(d);const set=()=>{const k=Math.round(g.scrollLeft/(g.clientWidth||1));[...d.children].forEach((b,n)=>b.setAttribute('aria-current',n===k))};g.addEventListener('scroll',set,{passive:true});set()}}
 // foto: numer zdjęcia z paska koncertów (0–3, liczone od lewej) jako okładka nagrania; bez foto zostaje niebieskie tło
 const YT={kanal:'https://www.youtube.com/@anielamad2097',filmy:[
  {link:'https://youtu.be/5nBXJniRt-E',tytul:'S. Rachmaninow: Etiuda-obraz cis-moll op. 33 nr 9, fortepian',foto:3},
