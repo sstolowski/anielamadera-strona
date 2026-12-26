@@ -457,6 +457,14 @@ img.zoom{cursor:zoom-in}img.zoom:focus-visible{outline:3px solid #f5c42c;outline
 .ld body>header,.ld .hero{visibility:hidden}
 .ld .hero *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:no-preference){.hero-ph{animation:fade .9s both .2s}}
+
+/* formularz na telefonie: ciaśniej (pola nadal min. 44 px, tekst 16 px, żeby iPhone nie przybliżał) */
+@media(max-width:700px){form{gap:12px;padding:18px}
+label{gap:4px;font-size:14px}
+form .full>label[id]{margin-bottom:4px!important}
+input,select,textarea{min-height:44px;padding:9px 12px}
+textarea{min-height:84px}
+form .btn{margin-top:4px;justify-self:center}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://anielamadera.pl/#aniela", "url": "https://anielamadera.pl/", "name": "Aniela Madera", "jobTitle": "Pianistka, klawesynistka i nauczycielka gry na fortepianie i klawesynie", "knowsAbout": ["fortepian", "klawesyn", "muzyka dawna", "basso continuo"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Akademia Muzyczna im. Krzysztofa Pendereckiego w Krakowie"}, {"@type": "CollegeOrUniversity", "name": "Akademia Muzyczna im. Ignacego Jana Paderewskiego w Poznaniu"}], "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Gruszczyn", "addressRegion": "wielkopolskie", "addressCountry": "PL"}}}, {"@type": "Service", "name": "Lekcje gry na fortepianie i klawesynie", "serviceType": "Lekcje muzyki", "provider": {"@id": "https://anielamadera.pl/#aniela"}, "areaServed": [{"@type": "City", "name": "Poznań"}, {"@type": "City", "name": "Gniezno"}, {"@type": "Place", "name": "Gruszczyn"}], "availableChannel": [{"@type": "ServiceChannel", "name": "Lekcje u nauczycielki w Gruszczynie koło Poznania"}, {"@type": "ServiceChannel", "name": "Dojazd do ucznia (tylko fortepian)"}, {"@type": "ServiceChannel", "name": "Lekcje online (tylko fortepian)"}], "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4}}, {"@type": "Service", "name": "Koncert fortepianowy lub klawesynowy na zamówienie", "provider": {"@id": "https://anielamadera.pl/#aniela"}}]}</script>
 </head>
