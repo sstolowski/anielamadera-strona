@@ -12,6 +12,13 @@
 <meta name="description" content="Lekcje fortepianu i klawesynu w Gruszczynie koło Poznania. Fortepian także z dojazdem do ucznia (Poznań, Gniezno) albo online. Dzieci od 4 lat i dorośli.">
 <link rel="canonical" href="https://anielamadera.pl/">
 <meta property="og:url" content="https://anielamadera.pl/">
+<meta property="og:site_name" content="Aniela Madera">
+<meta property="og:image" content="https://raw.githubusercontent.com/sstolowski/anielamadera-strona/main/podglad-linku.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aniela Madera przy fortepianie. Lekcje fortepianu i klawesynu, anielamadera.pl">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Lekcje fortepianu i klawesynu Poznań, Gniezno | Aniela Madera">
@@ -682,7 +689,7 @@ form .btn{margin-top:4px;justify-self:center}}
   <h2 id="priv-h">Prywatność</h2>
   <p><b>Kto przetwarza dane.</b> Administratorem danych jest Aniela Madera, e-mail: <span id="p-mail"></span>.</p>
   <p><b>Jakie dane.</b> Te, które sam mi podasz w formularzu, e-mailu, SMS-ie lub przez telefon: imię i nazwisko, e-mail lub numer telefonu, a przy zapisie dziecka także jego grupę wiekową, poziom gry i to, co napiszesz w wiadomości. Dane dziecka podaje rodzic lub opiekun. Nie podawaj informacji o zdrowiu.</p>
-  <p id="priv-form"><b>Jak działa formularz.</b> Strona niczego nie zapisuje ani nie wysyła. Formularz przygotowuje tekst, który wysyłasz sam SMS-em lub e-mailem. Dane trafiają do mnie dopiero w tej wiadomości.</p>
+  <p id="priv-form"><b>Jak działa formularz.</b> Po kliknięciu „Wyślij zgłoszenie” dane z formularza trafiają na serwer firmy WebH, który od razu wysyła je e-mailem na moją skrzynkę. Strona ich nie zapisuje. Żeby ograniczyć spam, serwer przez godzinę pamięta skrót adresu IP (nie sam adres), z którego wysłano zgłoszenie.</p>
   <p><b>Po co i na jakiej podstawie.</b> Żeby odpowiedzieć, umówić lekcję próbną albo koncert i je zorganizować. Podstawą są działania na Twoje żądanie przed zawarciem umowy i jej wykonanie (art. 6 ust. 1 lit. b RODO). Gdy piszesz tylko z pytaniem, podstawą jest mój prawnie uzasadniony interes, czyli odpowiedź na wiadomość (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale bez nich nie mogę odpowiedzieć.</p>
   <p><b>Kto ma do nich dostęp.</b> Wiadomości przechowuje mój dostawca poczty: <span data-p="poczta"></span>. Stronę utrzymuje firma <span data-p="hosting"></span>. Nikomu innemu danych nie przekazuję.</p>
   <p><b>Jak długo.</b> <span data-p="okres"></span></p>
@@ -872,7 +879,7 @@ const PRYWATNOSC={poczta:'Google (Gmail)',hosting:'WebH',okres:'Zgłoszenia, z 
 {const P={...PRYWATNOSC,email:kMail()},d=document.getElementById('priv'),L=document.getElementById('priv-link');
  if(Object.values(P).every(Boolean)){
   d.querySelectorAll('[data-p]').forEach(e=>e.textContent=P[e.dataset.p]);reveal('p-mail','Pokaż e-mail',()=>'mailto:'+kMail(),kMail);
-  if(WYSYLKA)d.querySelector('#priv-form').innerHTML='<b>Jak działa formularz.</b> Po kliknięciu „Wyślij zgłoszenie” dane z formularza trafiają na serwer firmy '+esc(P.hosting)+', który od razu wysyła je e-mailem na moją skrzynkę. Strona ich nie zapisuje. Żeby ograniczyć spam, serwer przez godzinę pamięta skrót adresu IP (nie sam adres), z którego wysłano zgłoszenie.';L.hidden=false;
+  if(!WYSYLKA)d.querySelector('#priv-form').innerHTML='<b>Jak działa formularz.</b> Strona niczego nie zapisuje ani nie wysyła. Formularz przygotowuje tekst, który wysyłasz sam SMS-em lub e-mailem. Dane trafiają do mnie dopiero w tej wiadomości.';L.hidden=false;
   const open=()=>{if(!d.open)d.showModal()};
   L.addEventListener('click',e=>{e.preventDefault();open()});
   document.getElementById('priv-x').addEventListener('click',()=>d.close());
