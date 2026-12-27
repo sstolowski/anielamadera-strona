@@ -829,7 +829,7 @@ if(EQUIX){const a=document.getElementById('made');a.href=EQUIX;a.target='_blank'
 // composer era line
 
 // statystyki GoatCounter: wpisz kod konta (to, co stoi przed .goatcounter.com). Puste = nic nie jest liczone. Liczy tylko na własnej domenie.
-const GOAT='';
+const GOAT='anielamadera';
 const zlicz=(path,title)=>window.goatcounter?.count?.({path,title,event:true});
 if(GOAT&&/^(www\.)?anielamadera\.pl$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.v5.js';s.crossOrigin='anonymous';s.integrity='sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';s.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;document.head.append(s)}
 // faza przechwytywania: kliknięty przycisk często od razu znika (telefon, film, mapa)
