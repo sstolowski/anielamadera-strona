@@ -691,10 +691,11 @@ form .btn{margin-top:4px;justify-self:center}}
   <p><b>Jakie dane.</b> Te, które sam mi podasz w formularzu, e-mailu, SMS-ie lub przez telefon: imię i nazwisko, e-mail lub numer telefonu, a przy zapisie dziecka także jego grupę wiekową, poziom gry i to, co napiszesz w wiadomości. Dane dziecka podaje rodzic lub opiekun. Nie podawaj informacji o zdrowiu.</p>
   <p id="priv-form"><b>Jak działa formularz.</b> Po kliknięciu „Wyślij zgłoszenie” dane z formularza trafiają na serwer firmy WebH, który od razu wysyła je e-mailem na moją skrzynkę. Strona ich nie zapisuje. Żeby ograniczyć spam, serwer przez godzinę pamięta skrót adresu IP (nie sam adres), z którego wysłano zgłoszenie.</p>
   <p><b>Po co i na jakiej podstawie.</b> Żeby odpowiedzieć, umówić lekcję próbną albo koncert i je zorganizować. Podstawą są działania na Twoje żądanie przed zawarciem umowy i jej wykonanie (art. 6 ust. 1 lit. b RODO). Gdy piszesz tylko z pytaniem, podstawą jest mój prawnie uzasadniony interes, czyli odpowiedź na wiadomość (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale bez nich nie mogę odpowiedzieć.</p>
-  <p><b>Kto ma do nich dostęp.</b> Wiadomości przechowuje mój dostawca poczty: <span data-p="poczta"></span>. Stronę utrzymuje firma <span data-p="hosting"></span>. Nikomu innemu danych nie przekazuję.</p>
+  <p><b>Kto ma do nich dostęp.</b> Wiadomości przechowuje mój dostawca poczty: <span data-p="poczta"></span>. Stronę utrzymuje firma <span data-p="hosting"></span>. Nikomu innemu ich nie przekazuję.</p>
   <p><b>Jak długo.</b> <span data-p="okres"></span></p>
   <p><b>Twoje prawa.</b> Możesz zażądać dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, a także wnieść sprzeciw. Wystarczy e-mail. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00‑193 Warszawa).</p>
-  <p><b>Ciasteczka, filmy i mapa.</b> Strona nie używa ciasteczek ani statystyk odwiedzin. Filmy z YouTube i mapa Google ładują się dopiero po kliknięciu. Wtedy dane przetwarza Google według <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">własnych zasad</a>.</p>
+  <p id="priv-stat"><b>Statystyki odwiedzin.</b> Żeby wiedzieć, ile osób zagląda na stronę i co je interesuje, korzystam z GoatCounter. Prowadzi go Martin Tournoij z Irlandii, a serwery są w Finlandii i Niemczech. GoatCounter liczy wejścia i kliknięcia, np. w „Zapisz się”, oraz to, że zgłoszenie zostało wysłane, ale bez jego treści. Zlicza też, z jakiej strony ktoś przyszedł, kraj lub region, język, przeglądarkę, system i szerokość ekranu. Nie zapisuje niczego w Twoim urządzeniu ani nie przechowuje adresu IP w bazie. Adres i dane przeglądarki trzyma tylko w pamięci serwera, najwyżej 8 godzin, żeby nie liczyć tej samej osoby kilka razy. Podstawą jest mój prawnie uzasadniony interes, czyli ulepszanie strony (art. 6 ust. 1 lit. f RODO).</p>
+  <p><b>Ciasteczka, filmy i mapa.</b> Strona nie używa ciasteczek. Filmy z YouTube i mapa Google ładują się dopiero po kliknięciu. Wtedy dane przetwarza Google według <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">własnych zasad</a>.</p>
  </div>
 </dialog>
 
@@ -827,6 +828,20 @@ if(EQUIX){const a=document.getElementById('made');a.href=EQUIX;a.target='_blank'
 
 // composer era line
 
+// statystyki GoatCounter: wpisz kod konta (to, co stoi przed .goatcounter.com). Puste = nic nie jest liczone. Liczy tylko na własnej domenie.
+const GOAT='';
+const zlicz=(path,title)=>window.goatcounter?.count?.({path,title,event:true});
+if(GOAT&&/^(www\.)?anielamadera\.pl$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.v5.js';s.crossOrigin='anonymous';s.integrity='sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';s.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;document.head.append(s)}
+// faza przechwytywania: kliknięty przycisk często od razu znika (telefon, film, mapa)
+document.addEventListener('click',e=>{const a=e.target.closest?.('a,button');if(!a)return;const h=a.getAttribute('href')||'',t=a.textContent.trim();
+ if(h==='#f')/koncert/i.test(t)?zlicz('klik-koncert','Klik: zamów koncert'):zlicz('klik-zapisz-sie','Klik: zapisz się');
+ else if(t==='Pokaż telefon')zlicz('klik-pokaz-telefon','Klik: pokaż telefon');
+ else if(t==='Pokaż e-mail')zlicz('klik-pokaz-email','Klik: pokaż e-mail');
+ else if(h.startsWith('tel:'))zlicz('klik-zadzwon','Klik: zadzwoń');
+ else if(h.startsWith('mailto:'))zlicz('klik-napisz-email','Klik: napisz e-mail');
+ else if(a.id==='yt-ch')zlicz('klik-kanal-youtube','Klik: kanał na YouTube');
+ else if(a.closest('.yt-card')){const n=a.closest('.yt-card').lastElementChild.textContent;zlicz('nagranie: '+n,'Nagranie: '+n)}
+ else if(a.id==='map-tile')zlicz('klik-mapa','Klik: mapa')},true);
 // nagrania z YouTube: wpisz link do kanału i linki do filmów, a sekcja pokaże się sama
 
 
@@ -908,7 +923,7 @@ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
  $('mail').hidden=true;$('copy').hidden=true;$('sum').hidden=true;$('done-h').textContent='Wysyłam zgłoszenie…';$('done').style.display='block';
  fetch(WYSYLKA,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({temat:gig?'Koncert':'Lekcja próbna',imie:v('name'),kontakt:v('contact'),instrument:inst,uczen:gig?'':v('who'),poziom:gig?'':v('lvl'),miejsce:gig?'':v('city'),terminy:v('when'),wiadomosc:v('msg'),www:$('www').value,ms:Date.now()-T0})})
   .then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw new Error(j.blad||r.status)}))
-  .then(()=>{$('done-h').innerHTML='Zgłoszenie wysłane. Dziękuję!<span style="display:block;font-weight:400;margin-top:6px">Odpiszę SMS-em albo e-mailem.</span>';$('done').scrollIntoView({block:'nearest'})})
+  .then(()=>{zlicz('zgloszenie-wyslane','Zgłoszenie wysłane');$('done-h').innerHTML='Zgłoszenie wysłane. Dziękuję!<span style="display:block;font-weight:400;margin-top:6px">Odpiszę SMS-em albo e-mailem.</span>';$('done').scrollIntoView({block:'nearest'})})
   .catch(()=>{$('mail').hidden=false;local(false,'Nie udało się wysłać zgłoszenia przez stronę. ')})
   .finally(()=>{btn.disabled=false});
 });
