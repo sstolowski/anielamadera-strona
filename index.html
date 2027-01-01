@@ -490,6 +490,36 @@ form .btn{margin-top:4px;justify-self:center}}
 
 /* liczby w „O mnie” liczą w górę; szerokość cyfr stała, żeby pole nie skakało */
 .nums b{font-variant-numeric:tabular-nums}
+/* komputer: ciaśniejsze odstępy, równe krawędzie i większe przyciski; telefon bez zmian */
+@media(min-width:901px){
+.band{padding-block:64px}#nagrody>.wrap{padding-top:64px}
+.hero{padding-top:40px}.hero .top{padding-bottom:32px}
+h2,.lead,.gigbox p,.steps span{text-wrap:balance}h2 em{display:inline-block}
+.intro{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}.intro>div:first-child{grid-row:auto}.intro .big{font-size:clamp(28px,2.9vw,42px)}
+.om-ph{grid-column:2;grid-row:1;align-self:stretch;margin:0;position:relative}.om-ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.nums{grid-column:1/-1;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.nums div,.nums div:nth-child(n){padding:22px 12px;border-bottom:0;border-right:1px solid var(--line)}.nums div:last-child{border-right:0}
+.intro .road{margin-top:0}
+.offer{margin-top:32px;border-top:0;gap:0 32px}.offer article,.offer article+article{padding:0;border:0}.offer h3{font-size:clamp(24px,2.3vw,32px)}
+.steps-h{margin-top:48px;padding-top:48px}
+.cta-row{justify-content:center;margin-top:40px}.cta-row .btn{min-height:64px;min-width:360px;justify-content:center;font-size:18px}
+.gigbox{margin-top:56px}.gigbox .btn{min-height:60px;padding:0 32px;font-size:17px}
+.more{display:flex;width:fit-content;margin-inline:auto}
+.yt,.gal{margin-top:36px}.posters{gap:clamp(8px,1.5vw,20px);margin:36px 0}.yt-list:has(.yt-card:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{gap:56px}.split>div:first-child{position:sticky;top:96px;align-self:start}
+#zap-h{font-size:clamp(38px,4.5vw,64px);text-wrap:wrap}#zap-h em{display:block;white-space:nowrap}
+form .btn[type=submit]{grid-column:1/-1;justify-self:stretch;justify-content:center;min-height:60px;font-size:18px}
+.contact-below p{max-width:none;text-align:center}.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact>span{display:grid}.contact .reveal,.contact a{min-height:60px;font-size:18px}
+@supports(grid-template-rows:subgrid){.offer article{display:grid;grid-row:span 6;grid-template-rows:subgrid}.offer ul{grid-row:span 2;display:grid;grid-template-rows:subgrid;margin:0}}
+}
+@media(min-width:901px) and (max-width:1150px){.chips label{padding:0 10px;gap:6px;font-size:14.5px}}
+/* „Moja droga” na komputerze: linia rośnie, a kolejne etapy pojawiają się co 0,8 s */
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+.path.anim{border-top-color:transparent;position:relative}
+.path.anim::before{content:"";position:absolute;top:-1.5px;left:0;width:100%;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
+.path.anim:has(.lit)::before{transform:none;transition:transform 4.8s linear}
+.path.anim li{opacity:0;transform:translateY(14px)}.path.anim li.lit{opacity:1;transform:none;transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
+.path.anim li:nth-child(n)::before,.path.anim li b{transition-delay:var(--d)}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://anielamadera.pl/#aniela", "url": "https://anielamadera.pl/", "name": "Aniela Madera", "jobTitle": "Pianistka, klawesynistka i nauczycielka gry na fortepianie i klawesynie", "knowsAbout": ["fortepian", "klawesyn", "muzyka dawna", "basso continuo"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Akademia Muzyczna im. Krzysztofa Pendereckiego w Krakowie"}, {"@type": "CollegeOrUniversity", "name": "Akademia Muzyczna im. Ignacego Jana Paderewskiego w Poznaniu"}], "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Gruszczyn", "addressRegion": "wielkopolskie", "addressCountry": "PL"}}}, {"@type": "Service", "name": "Lekcje gry na fortepianie i klawesynie", "serviceType": "Lekcje muzyki", "provider": {"@id": "https://anielamadera.pl/#aniela"}, "areaServed": [{"@type": "City", "name": "Poznań"}, {"@type": "City", "name": "Gniezno"}, {"@type": "Place", "name": "Gruszczyn"}], "availableChannel": [{"@type": "ServiceChannel", "name": "Lekcje u nauczycielki w Gruszczynie koło Poznania"}, {"@type": "ServiceChannel", "name": "Dojazd do ucznia (tylko fortepian)"}, {"@type": "ServiceChannel", "name": "Lekcje online (tylko fortepian)"}], "audience": {"@type": "PeopleAudience", "suggestedMinAge": 4}}, {"@type": "Service", "name": "Koncert fortepianowy lub klawesynowy na zamówienie", "provider": {"@id": "https://anielamadera.pl/#aniela"}}]}</script>
 </head>
@@ -949,8 +979,8 @@ const zo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?zones.add(
 {const m=$('map-tile');if(m&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)&&location.protocol==='https:')m.addEventListener('click',e=>{e.preventDefault();
  const fr=document.createElement('iframe');fr.src='https://www.google.com/maps?q=Gruszczyn%2C%20gmina%20Swarz%C4%99dz&z=12&hl=pl&output=embed';fr.title='Mapa: Gruszczyn koło Poznania';fr.loading='lazy';fr.referrerPolicy='strict-origin-when-cross-origin';m.replaceWith(fr)});}
 // „Moja droga”: kropki zapalają się po kolei w trakcie przewijania
-{const P=document.querySelector('.path');if(P){P.classList.add('anim');const L=[...P.children];let raf=0;
- const upd=()=>{raf=0;const y=innerHeight*.7;L.forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top<y))};
+{const P=document.querySelector('.path');if(P){P.classList.add('anim');const L=[...P.children],W=matchMedia('(min-width:821px)');L.forEach((li,i)=>li.style.setProperty('--d',i*.8+'s'));let raf=0;
+ const upd=()=>{raf=0;const y=innerHeight*.7;L.forEach(li=>li.classList.toggle('lit',W.matches&&li.classList.contains('lit')||li.getBoundingClientRect().top<y))};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}}
 // afisze: powiększenie po dotknięciu; zamykanie krzyżykiem, dotknięciem tła albo Esc; strzałki i przesunięcie palcem zmieniają afisz
 {const d=$('lb'),im=$('lb-img');let F=[],i=0;
