@@ -490,6 +490,8 @@ form .btn{margin-top:4px;justify-self:center}}
 
 /* liczby w „O mnie” liczą w górę; szerokość cyfr stała, żeby pole nie skakało */
 .nums b{font-variant-numeric:tabular-nums}
+/* telefon: liczby pod przyciskami wyśrodkowane, środkowa dokładnie na środku ekranu */
+@media(max-width:600px){.hero .meta{grid-template-columns:1fr auto 1fr;justify-content:stretch;gap:10px;text-align:center}}
 /* komputer: ciaśniejsze odstępy, równe krawędzie i większe przyciski; telefon bez zmian */
 @media(min-width:901px){
 .band{padding-block:64px}#nagrody>.wrap{padding-top:64px}
