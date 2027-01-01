@@ -502,7 +502,7 @@ h2,.lead,.gigbox p,.steps span{text-wrap:balance}h2 em{display:inline-block}
 .offer{margin-top:32px;border-top:0;gap:0 32px}.offer article,.offer article+article{padding:0;border:0}.offer h3{font-size:clamp(24px,2.3vw,32px)}
 .steps-h{margin-top:48px;padding-top:48px}
 .cta-row{justify-content:center;margin-top:40px}.cta-row .btn{min-height:64px;min-width:360px;justify-content:center;font-size:18px}
-.gigbox{margin-top:56px}.gigbox .btn{min-height:60px;padding:0 32px;font-size:17px}
+.gigbox{margin-top:56px;padding:44px 48px;flex-direction:column;text-align:center;gap:28px}.gigbox>div{flex:none;max-width:none}.gigbox p{max-width:none}.gigbox .btn{min-height:64px;min-width:360px;justify-content:center;font-size:18px}
 .more{display:flex;width:fit-content;margin-inline:auto}
 .yt,.gal{margin-top:36px}.posters{gap:clamp(8px,1.5vw,20px);margin:36px 0}.yt-list:has(.yt-card:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
 .split{gap:56px}.split>div:first-child{position:sticky;top:96px;align-self:start}
@@ -961,20 +961,22 @@ const topic=()=>{const g=$('t-k').checked;$('zap-h').innerHTML=g?'Zapytaj o <em
 f.addEventListener('input',e=>{$('done').style.display='none';const er=$('e-'+e.target.id);if(er){er.textContent='';e.target.removeAttribute('aria-invalid')}});
 f.querySelectorAll('input[name=topic]').forEach(e=>e.addEventListener('change',topic));
 document.querySelectorAll('[data-lesson]').forEach(a=>a.addEventListener('click',()=>{$('t-l').checked=true;topic()}));
+let blysk=0; // kiedy ostatnio błysnął przycisk w nagłówku
 // przycisk w nagłówku: na zmianę „Zapisz się” / „Umów lekcję próbną”, a przy koncertach „Zamów koncert”
 {const b=$('hdr-cta'),sp=b.firstChild,zones=new Set();let i=0,gig=false;
- const set=t=>{if(sp.textContent===t)return;b.classList.add('fade');setTimeout(()=>{sp.textContent=t;b.classList.remove('fade');b.classList.remove('go');void b.offsetWidth;b.classList.add('go')},250)};
+ const set=t=>{if(sp.textContent===t)return;b.classList.add('fade');setTimeout(()=>{sp.textContent=t;b.classList.remove('fade');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');blysk=Date.now()},250)};
  const LEK=['Zapisz się','Umów lekcję próbną'];
 const zo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?zones.add(e.target):zones.delete(e.target));const g=zones.size>0;if(g!==gig){gig=g;set(g?'Zamów koncert':LEK[i])}},{rootMargin:'-35% 0px -35% 0px'});
  document.querySelectorAll('#koncert,#koncerty').forEach(z=>zo.observe(z));
  setInterval(()=>{if(!gig&&!document.hidden){i=1-i;set(LEK[i])}},4000);
  b.addEventListener('click',()=>{(gig?$('t-k'):$('t-l')).checked=true;topic()});}
-// przyciski zachęcające: przebłysk i lekkie „podskoczenie”; w nagłówku co 8 s, przy koncertach gdy są na ekranie
+// przyciski zachęcające: przebłysk i lekkie „podskoczenie”; każdy co 8 s, gdy jest na ekranie, nigdy dwa naraz
 {const play=b=>{b.classList.remove('go');void b.offsetWidth;b.classList.add('go')};
- const L=[...document.querySelectorAll('.btn.lure:not(#hdr-cta)')],vis=new Set();
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!vis.has(e.target))setTimeout(()=>play(e.target),300);vis.add(e.target)}else vis.delete(e.target)}),{threshold:.9});
- L.forEach(b=>io.observe(b));
- setInterval(()=>{if(!document.hidden)vis.forEach(play)},8000);}
+ const at=new Map();let last=0; // at: widoczne przyciski i czas ich ostatniego błysku
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)at.delete(e.target);else if(!at.has(e.target))at.set(e.target,0)}),{threshold:.9});
+ document.querySelectorAll('.btn.lure:not(#hdr-cta)').forEach(b=>io.observe(b));
+ setInterval(()=>{const t=Date.now(),h=t-blysk;if(document.hidden||t-last<3500||h<1500||h>2800&&h<4300)return;
+  const n=[...at].filter(x=>t-x[1]>=7900).sort((x,y)=>x[1]-y[1])[0];if(n){last=t;at.set(n[0],t);play(n[0])}},300);}
 // mapa: na własnej domenie po kliknięciu ładuje się w stronie (szukanie po nazwie wsi, bez adresu); na claude.ai otwiera Google Maps
 {const m=$('map-tile');if(m&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)&&location.protocol==='https:')m.addEventListener('click',e=>{e.preventDefault();
  const fr=document.createElement('iframe');fr.src='https://www.google.com/maps?q=Gruszczyn%2C%20gmina%20Swarz%C4%99dz&z=12&hl=pl&output=embed';fr.title='Mapa: Gruszczyn koło Poznania';fr.loading='lazy';fr.referrerPolicy='strict-origin-when-cross-origin';m.replaceWith(fr)});}
