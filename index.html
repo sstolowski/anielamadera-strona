@@ -492,6 +492,17 @@ form .btn{margin-top:4px;justify-self:center}}
 .nums b{font-variant-numeric:tabular-nums}
 /* telefon: liczby pod przyciskami wyśrodkowane, środkowa dokładnie na środku ekranu */
 @media(max-width:739px){.hero .meta{grid-template-columns:1fr auto 1fr;justify-content:stretch;gap:10px;text-align:center}}
+/* telefon: główne przyciski na całą szerokość, pozostałe na środku, nagłówki bez samotnych słów */
+@media(max-width:739px){
+.cta-row .btn,.gigbox .btn,#yt-ch:not([hidden]),form .btn[type=submit]{width:100%;max-width:440px;margin-inline:auto;justify-content:center;min-height:56px;font-size:17px}
+.cta-row{margin-top:32px}.gigbox{flex-direction:column;text-align:center;gap:22px;padding:28px 20px}.gigbox>div{flex:none}
+.more{display:flex;width:fit-content;margin-inline:auto}
+.yt:not([hidden]){display:grid}.yt-head{display:contents}#yt-ch:not([hidden]){order:1;margin-top:24px}
+.contact-below p{max-width:none;text-align:center}
+h2,.steps-h,.gigbox h3,.gigbox p{text-wrap:balance}h2 em{display:inline-block}#zap-h em{display:block}
+}
+@media(min-width:360px) and (max-width:739px){.hero .side .acts{display:grid;grid-template-columns:1fr 1fr}.hero .acts .btn{padding:0 6px;white-space:nowrap;justify-content:center}}
+@media(min-width:481px) and (max-width:739px){.contact>*{flex:1;display:grid}.om-ph{max-width:none}}
 /* komputer: ciaśniejsze odstępy, równe krawędzie i większe przyciski; telefon bez zmian */
 @media(min-width:740px){
 .band{padding-block:64px}#nagrody>.wrap{padding-top:64px}
