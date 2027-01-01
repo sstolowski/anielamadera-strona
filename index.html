@@ -493,7 +493,7 @@ form .btn{margin-top:4px;justify-self:center}}
 /* komputer: ciaśniejsze odstępy, równe krawędzie i większe przyciski; telefon bez zmian */
 @media(min-width:901px){
 .band{padding-block:64px}#nagrody>.wrap{padding-top:64px}
-.hero{padding-top:40px}.hero .top{padding-bottom:32px}
+.hero{padding-top:40px}.hero .top{padding-bottom:32px;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.hero h1{font-size:clamp(76px,11vw,164px)}.hero-ph{max-width:none}.hero-ph img{aspect-ratio:16/10;object-fit:cover}
 h2,.lead,.gigbox p,.steps span{text-wrap:balance}h2 em{display:inline-block}
 .intro{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}.intro>div:first-child{grid-row:auto}.intro .big{font-size:clamp(28px,2.9vw,42px)}
 .om-ph{grid-column:2;grid-row:1;align-self:stretch;margin:0;position:relative}.om-ph img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
