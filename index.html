@@ -495,7 +495,7 @@ form .btn{margin-top:4px;justify-self:center}}
 /* komputer: ciaśniejsze odstępy, równe krawędzie i większe przyciski; telefon bez zmian */
 @media(min-width:740px){
 .band{padding-block:64px}#nagrody>.wrap{padding-top:64px}
-.hero{padding-top:40px}.hero .top{padding-bottom:32px;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.hero h1{font-size:clamp(76px,11vw,164px)}.hero-ph{max-width:none}.hero-ph img{aspect-ratio:16/10;object-fit:cover}
+.hero{padding-top:40px;min-height:0}.hero .top{padding-bottom:32px;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.hero h1{font-size:clamp(76px,11vw,164px)}.hero-ph{max-width:none}.hero-ph img{aspect-ratio:16/10;object-fit:cover}
 .hero .side p{max-width:none}.hero .side .acts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero .acts .btn{min-height:64px;padding:0 10px;justify-content:center;white-space:nowrap;font-size:clamp(15px,1.25vw,18px)}.hero .meta{grid-template-columns:repeat(3,1fr);justify-content:stretch;gap:16px;text-align:center}
 h2,.lead,.gigbox p,.steps span{text-wrap:balance}h2 em{display:inline-block}
 .intro{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}.intro>div:first-child{grid-row:auto}.intro .big{font-size:clamp(28px,2.9vw,42px)}
@@ -518,8 +518,11 @@ form .btn[type=submit]{grid-column:1/-1;justify-self:stretch;justify-content:cen
 @media(min-width:740px) and (max-width:1150px){.chips label{padding:0 10px;gap:6px;font-size:14.5px}}
 /* tablet pionowo: układ jak na komputerze, tylko formularz pod tekstem i „Moja droga” pionowo */
 @media(min-width:740px) and (max-width:900px){
-.hero .top{column-gap:32px}.hero .side p{font-size:17px}.hero .side .acts{gap:10px}.hero .acts .btn{min-height:56px;padding:0 6px;font-size:14px}.hero .meta{font-size:14px}
-.intro{gap:40px 32px}.intro .big{font-size:25px}.nums span{font-size:14px}
+.band{padding-block:44px}#nagrody>.wrap{padding-top:44px}footer.band{padding-block:36px!important}
+.hero{padding-top:28px}.hero .top{grid-template-areas:"h ph" "side side";gap:24px 32px;padding-bottom:24px}.hero .side .acts{margin-top:20px}.hero .meta{margin-top:22px;grid-template-columns:repeat(3,1fr)}.hero .acts .btn{font-size:17px}
+.faqg{grid-template-columns:1fr;gap:20px}.faqg .lead{margin:0}h2{margin-bottom:.35em}.lead{max-width:none}
+.offer{margin-top:28px}.offer ul{padding-top:10px}.steps-h{margin-top:28px;padding-top:32px}.steps-h+.steps{margin-top:24px}.cta-row{margin-top:28px}.gigbox{margin-top:36px;padding:32px;gap:22px}.flt{margin-top:16px}.yt,.gal{margin-top:28px}.posters{margin:28px 0}#yt-ch:not([hidden]){margin-top:20px}
+.intro{gap:32px}.intro .big{font-size:25px}.nums span{font-size:14px}
 .offer{gap:0 20px}.offer h3{font-size:21px}.offer article>.tag{font-size:15px}.offer article>p,.offer li{font-size:15px}
 .steps{gap:20px}.steps b{font-size:19px}.yt-list{gap:16px}
 .split{gap:28px}.split>div:first-child{position:static}#zap-h em{display:inline}
