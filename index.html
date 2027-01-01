@@ -527,12 +527,12 @@ form .btn[type=submit]{grid-column:1/-1;justify-self:stretch;justify-content:cen
 .steps{gap:20px}.steps b{font-size:19px}.yt-list{gap:16px}
 .split{gap:28px}.split>div:first-child{position:static}#zap-h em{display:inline}
 }
-/* „Moja droga” na komputerze: linia rośnie, a kolejne etapy pojawiają się co 0,8 s */
+/* „Moja droga” na komputerze: linia rośnie, a kolejne etapy pojawiają się co 0,35 s */
 @media(min-width:901px) and (prefers-reduced-motion:no-preference){
 .path.anim{border-top-color:transparent;position:relative}
 .path.anim::before{content:"";position:absolute;top:-1.5px;left:0;width:100%;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:0 0}
-.path.anim:has(.lit)::before{transform:none;transition:transform 4.8s linear}
-.path.anim li{opacity:0;transform:translateY(14px)}.path.anim li.lit{opacity:1;transform:none;transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
+.path.anim:has(.lit)::before{transform:none;transition:transform 2.1s linear}
+.path.anim li{opacity:0;transform:translateY(14px)}.path.anim li.lit{opacity:1;transform:none;transition:opacity .45s ease var(--d),transform .45s ease var(--d)}
 .path.anim li:nth-child(n)::before,.path.anim li b{transition-delay:var(--d)}
 }
 </style>
@@ -996,7 +996,7 @@ const zo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?zones.add(
 {const m=$('map-tile');if(m&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname)&&location.protocol==='https:')m.addEventListener('click',e=>{e.preventDefault();
  const fr=document.createElement('iframe');fr.src='https://www.google.com/maps?q=Gruszczyn%2C%20gmina%20Swarz%C4%99dz&z=12&hl=pl&output=embed';fr.title='Mapa: Gruszczyn koło Poznania';fr.loading='lazy';fr.referrerPolicy='strict-origin-when-cross-origin';m.replaceWith(fr)});}
 // „Moja droga”: kropki zapalają się po kolei w trakcie przewijania
-{const P=document.querySelector('.path');if(P){P.classList.add('anim');const L=[...P.children],W=matchMedia('(min-width:901px)');L.forEach((li,i)=>li.style.setProperty('--d',i*.8+'s'));let raf=0;
+{const P=document.querySelector('.path');if(P){P.classList.add('anim');const L=[...P.children],W=matchMedia('(min-width:901px)');L.forEach((li,i)=>li.style.setProperty('--d',i*.35+'s'));let raf=0;
  const upd=()=>{raf=0;const y=innerHeight*.7;L.forEach(li=>li.classList.toggle('lit',W.matches&&li.classList.contains('lit')||li.getBoundingClientRect().top<y))};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}}
 // afisze: powiększenie po dotknięciu; zamykanie krzyżykiem, dotknięciem tła albo Esc; strzałki i przesunięcie palcem zmieniają afisz
