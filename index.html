@@ -495,7 +495,7 @@ form .btn{margin-top:4px;justify-self:center}}
 /* telefon: główne przyciski na całą szerokość, pozostałe na środku, nagłówki bez samotnych słów */
 @media(max-width:739px){
 .cta-row .btn,.gigbox .btn,#yt-ch:not([hidden]),form .btn[type=submit]{width:100%;max-width:440px;margin-inline:auto;justify-content:center;min-height:56px;font-size:17px}
-.cta-row{margin-top:32px}.gigbox{flex-direction:column;text-align:center;gap:22px;padding:28px 20px}.gigbox>div{flex:none}
+form .btn[type=submit]{grid-column:1/-1}.cta-row{margin-top:32px}.gigbox{flex-direction:column;text-align:center;gap:22px;padding:28px 20px}.gigbox>div{flex:none}
 .more{display:flex;width:fit-content;margin-inline:auto}
 .yt:not([hidden]){display:grid}.yt-head{display:contents}#yt-ch:not([hidden]){order:1;margin-top:24px}
 .contact-below p{max-width:none;text-align:center}
@@ -527,6 +527,7 @@ form .btn[type=submit]{grid-column:1/-1;justify-self:stretch;justify-content:cen
 }
 @media(min-width:740px) and (max-width:1020px){.hero .acts .ar{display:none}.hero .meta{grid-template-columns:repeat(3,auto);justify-content:space-between}}
 @media(min-width:740px) and (max-width:1150px){.chips label{padding:0 10px;gap:6px;font-size:14.5px}}
+@media(min-width:901px) and (max-width:980px){.chips label{padding:0 7px;gap:4px;font-size:13px}}
 /* tablet pionowo: układ jak na komputerze, tylko formularz pod tekstem i „Moja droga” pionowo */
 @media(min-width:740px) and (max-width:900px){
 .band{padding-block:44px}#nagrody>.wrap{padding-top:44px}footer.band{padding-block:36px!important}
