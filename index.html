@@ -823,8 +823,8 @@ addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTARE
 addEventListener('keyup',e=>{const c=e.key.toLowerCase(),k=kd.get(c);if(k){kd.delete(c);off(k)}});
 
 // podpis twórcy strony: wpisz adres strony Equix, gdy będzie gotowa, a podpis zamieni się w link
-const EQUIX='';
-if(EQUIX){const a=document.getElementById('made');a.href=EQUIX;a.target='_blank';a.rel='noopener'}
+const EQUIX='https://equix.pl';
+if(EQUIX){const a=document.getElementById('made');a.href=EQUIX;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Projekt i wykonanie: Equix, Stanisław Stołowski (otwiera się w nowej karcie)')}
 
 // composer era line
 
